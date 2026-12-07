@@ -29,12 +29,26 @@ Svaki odabir ima svoje bodove, ocjenu i završni ispit.
 Sljedeća razina otključava se s barem 60 % točnih odgovora (jedna zvjezdica). Kad su prijeđene sve razine odabira, otvara se **završni ispit**.
 Bodovi podižu ocjenu od 1 do 4 (za dvije lekcije: 150, 450 i 850 bodova; za jednu lekciju upola manje), a petica se dobiva prolaskom završnog ispita.
 
+## Ispiti
+
+Na naslovnici je i kategorija **Ispiti**. Prvi je **2. pisana provjera** (`ispit.html`): svi zadatci iz pisane provjere, složeni redom kao na papiru (36 zadataka, 84 boda):
+
+- **Činjenično znanje** (zadatci 1.–28., 42 boda): tvrdnje DA/NE, kratki odgovori, zaokruži dva ili jedan točan odgovor, tablice s popisom (jedan pojam je višak)
+- **Konceptualno znanje** (zadatci 29.–36., 42 boda): crta vremena, povijesni tekst, pitanja uz sliku i zemljovid na kojem se dodirom zaokružuje, prekrižuje, podcrtava ili stavlja strelica
+
+Pravila: netočni zadatci vraćaju se na kraju kruga dok ne budu točni (točni dijelovi ostaju upisani), a ispit je riješen tek kad je sve točno. Bodovi i okvirna ocjena računaju se iz prvog pokušaja (50 % = 2, 63 % = 3, 76 % = 4, 89 % = 5; ljestvica je u `GRADE_SCALE` u `ispit.js`).
+
+Ispit se otvara **PIN-om**. PIN nije zapisan kao broj nego kao sažetak u `PIN_HASH` u `ispit.js`. Za novi PIN izračunaj sažetak u konzoli preglednika na stranici ispita (funkcija je ista kao `hashPin` u `ispit.js`) i upiši ga u `PIN_HASH`. PIN je zaštita za djecu, ne prava lozinka: tko zna čitati kod stranice, može ga zaobići.
+
 ## Datoteke
 
 - `index.html`: stranica
 - `style.css`: izgled za računalo i mobitel, s temom boja za svaki odabir
 - `pitanja.js`: sva pitanja; ovdje se dodaju ili mijenjaju
 - `script.js`: logika kviza, bodovanje i spremanje napretka (u pregledniku, `localStorage`)
+- `ispit.html`, `ispit.css`, `ispit.js`: stranica ispita, njezin izgled i logika (PIN, krugovi ponavljanja)
+- `ispit-pitanja.js`: zadatci ispita s rješenjima i koordinate mjesta na zemljovidu
+- `img/`: zemljovid i slike za ispit
 
 ## Objava na GitHub Pages
 

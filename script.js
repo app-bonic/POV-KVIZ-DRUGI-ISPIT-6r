@@ -349,6 +349,25 @@
     totalLabel.textContent = bodWord(t);
   }
 
+  /* ---------- Ispiti (zasebna stranica, napredak u svom ključu u pregledniku) ---------- */
+
+  const EXAMS = [
+    { key: 'ispit-pp2-v1', href: 'ispit.html', num: '2.', kicker: 'pisana provjera', count: 36, max: 84,
+      title: '2. pisana provjera', desc: 'Gradivo lekcija 1–7: tvrdnje, kratki odgovori, crta vremena, povijesni tekst, slika i zemljovid.' }
+  ];
+
+  function examStatus(ex) {
+    let d = null;
+    try { d = JSON.parse(window.localStorage.getItem(ex.key) || 'null'); } catch (e) { d = null; }
+    const run = d && d.run;
+    if (run && !run.done && run.res) {
+      const ok = Object.values(run.res).filter(r => r && r.st === 'ok').length;
+      return `U tijeku: točno <b>${ok}</b> od ${ex.count}`;
+    }
+    if (d && d.record) return `Riješeno ✓ prvi pokušaj <b>${d.record.first}</b>/${d.record.max}`;
+    return 'Još nije rješavano';
+  }
+
   /* ---------- Naslovnica ---------- */
 
   // Tron s peharom; brojka na peharu je ukupna ocjena
@@ -431,6 +450,22 @@
       </button>`;
     }).join('');
 
+    const exams = EXAMS.map(ex => {
+      const st = examStatus(ex);
+      return `<a class="set-card exam-card" href="${ex.href}">
+        <span class="sc-top">
+          <span class="sc-num">${ex.num}</span>
+          <span class="sc-kicker">${ex.kicker}<br>${ex.count} zadataka</span>
+          <span class="exam-lock" title="Otvara se PIN-om">${ICON_LOCK}PIN</span>
+        </span>
+        <span class="sc-body"><span class="sc-lesson">${esc(ex.title)}</span><span class="exam-desc">${esc(ex.desc)}</span></span>
+        <span class="sc-foot">
+          <span class="exam-st">${st}</span>
+          <span class="sc-go">Rješavaj</span>
+        </span>
+      </a>`;
+    }).join('');
+
     app.innerHTML = `
       <section class="cover" aria-labelledby="cover-title">
         <p class="cover-badge">6. razred</p>
@@ -438,7 +473,11 @@
         <p class="cover-sub">Pitanja su napravljena prema udžbeniku <b>Povijest 6</b> izdavača <b>Alfa</b>.</p>
         ${renderTrophy()}
         <p class="cover-lead">Igra se zove <b>Put do 5</b>: rješavaj razine, skupljaj bodove i podigni ocjenu od 1 do petice. Odaberi lekcije:</p>
+        <h2 class="cat-title">Lekcije</h2>
         <div class="set-cards">${cards}</div>
+        <h2 class="cat-title" id="ispiti">Ispiti</h2>
+        <p class="cat-lead">Zadatci s pravog ispita, složeni kao na papiru. Netočni se ponavljaju dok ne budu točni.</p>
+        <div class="set-cards exam-cards">${exams}</div>
         <section class="how" aria-labelledby="how-title">
           <h2 id="how-title">Kako se igra</h2>
           <ol class="how-steps">

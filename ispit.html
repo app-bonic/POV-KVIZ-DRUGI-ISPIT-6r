@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="hr" data-set="ispit">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2. pisana provjera – Kviz povijesti</title>
+  <meta name="description" content="Ispit iz povijesti za 6. razred kao kviz: svi zadatci 2. pisane provjere, netočni se ponavljaju dok ne budu točni.">
+  <meta name="theme-color" content="#071A33">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='4' fill='%23FFD60A' stroke='%23050620' stroke-width='3'/%3E%3Crect x='7' y='7' width='18' height='18' rx='2' fill='none' stroke='%23050620' stroke-width='1.5' opacity='.35'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='18' fill='%23050620'%3E5%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ispit.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./" aria-label="Kviz povijesti, naslovnica">
+        <span class="seal" aria-hidden="true">5</span>
+        <span class="brand-name">Put do 5</span>
+      </a>
+      <span class="exam-pill">Ispit</span>
+      <div class="top-score" title="Bodovi iz prvog pokušaja">
+        <span class="coin" aria-hidden="true"></span>
+        <span><b id="totalPoints">0</b> <span id="totalLabel">bodova</span></span>
+      </div>
+    </div>
+  </header>
+  <div class="spikes" aria-hidden="true"></div>
+
+  <main id="app" class="wrap" tabindex="-1">
+    <noscript>
+      <p>Ispit treba JavaScript. Uključi ga u pregledniku pa osvježi stranicu.</p>
+    </noscript>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Zadatci su iz 2. pisane provjere za 6. razred. Napredak se sprema samo u ovom pregledniku.</p>
+      <button class="link-btn" type="button" data-action="reset">Izbriši napredak ispita</button>
+    </div>
+  </footer>
+
+  <script src="ispit-pitanja.js"></script>
+  <script src="ispit.js"></script>
+</body>
+</html>
